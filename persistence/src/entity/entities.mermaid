@@ -1,0 +1,10 @@
+erDiagram
+    users {
+        uuid id PK
+        varchar auth_issuer UK
+        varchar auth_subject UK
+        varchar display_name
+        bool is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }

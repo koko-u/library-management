@@ -1,0 +1,45 @@
+[package]
+name = "persistence"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+api = [
+    "uuid/fast-rng",
+    "uuid/v7",
+]
+
+[dependencies]
+sea-orm = { workspace = true, default-features = false, features = [
+    "macros",
+    "stream",
+    "with-json",
+    "with-rust_decimal",
+    "with-time",
+    "with-uuid",
+    "debug-print",
+    "json-array",
+    "pgvector",
+    "runtime-tokio-rustls",
+    "sea-query-sqlx",
+    "serde",
+    "sqlx-postgres",
+] }
+uuid = { workspace = true, default-features = true, features = ["serde"] }
+derive_more = { workspace = true, default-features = true, features = [
+    "constructor",
+    "deref",
+    "deref_mut",
+    "display",
+    "error",
+    "from",
+    "from_str",
+    "try_from",
+    "is_variant",
+] }
+
+[dependencies.shared]
+workspace = true
+default-features = false

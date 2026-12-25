@@ -1,0 +1,15 @@
+{
+  "username": "baba",
+  "firstName": "馬場",
+  "lastName": "次郎",
+  "email": "baba@example.com",
+  "emailVerified": true,
+  "enabled": true,
+  "credentials": [
+    {
+      "type": "password",
+      "value": "HC1P6N1evy94AKYA",
+      "temporary": false
+    }
+  ]
+}

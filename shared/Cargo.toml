@@ -1,0 +1,43 @@
+[package]
+name = "shared"
+edition.workspace = true
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[features]
+default = []
+api = [
+    "dep:utoipa",
+    "dep:axum",
+]
+
+[dependencies]
+better_default = { workspace = true }
+into_inner = { workspace = true }
+derive_more = { workspace = true, default-features = true, features = [
+    "constructor",
+    "deref_mut",
+    "deref",
+    "display",
+    "error",
+    "from_str",
+    "from",
+    "try_from",
+] }
+serde = { workspace = true, default-features = true, features = ["derive"] }
+garde = { workspace = true, default-features = false }
+tracing = { workspace = true, default-features = false }
+sea-orm = { workspace = true, default-features = false }
+uuid = { workspace = true, default-features = false }
+url = { workspace = true, default-features = false }
+
+[dependencies.axum]
+workspace = true
+optional = true
+default-features = false
+features = ["json"]
+
+[dependencies.utoipa]
+workspace = true
+optional = true
