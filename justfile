@@ -38,8 +38,8 @@ dwn:
 [env("RUST_LOG", "info")]
 get-token username password:
     @xh --check-status --form --body \
-        POST 'http://localhost:8085/realms/blog-app/protocol/openid-connect/token' \
-        client_id=blog-web \
+        POST 'http://localhost:8085/realms/library-management-app/protocol/openid-connect/token' \
+        client_id=library-management-web \
         grant_type=password \
         scope=openid \
         username={{ username }} \
@@ -55,6 +55,7 @@ sea-orm:
         --entity-format dense \
         --date-time-crate time \
         --ignore-tables _sqlx_migrations \
-        --er-diagram
+        --er-diagram \
+        --experimental-preserve-user-modifications
     @cargo +nightly fmt --package persistence -- \
         --config format_generated_files=true

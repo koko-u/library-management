@@ -2,3 +2,4 @@
 CREATE EXTENSION "uuid-ossp";
 CREATE EXTENSION "pg_trgm";
 CREATE EXTENSION "moddatetime";
+CREATE EXTENSION "citext";

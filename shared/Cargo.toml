@@ -31,6 +31,7 @@ tracing = { workspace = true, default-features = false }
 sea-orm = { workspace = true, default-features = false }
 uuid = { workspace = true, default-features = false }
 url = { workspace = true, default-features = false }
+itertools = { workspace = true, default-features = true }
 
 [dependencies.axum]
 workspace = true

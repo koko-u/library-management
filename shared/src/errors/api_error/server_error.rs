@@ -12,6 +12,16 @@ impl From<axum::http::header::InvalidHeaderValue> for ServerError {
     }
 }
 
+impl<I> From<itertools::ExactlyOneError<I>> for ServerError
+where
+    I: Iterator + Send + Sync + 'static,
+    I::Item: std::fmt::Debug + Send + Sync + 'static,
+{
+    fn from(err: itertools::ExactlyOneError<I>) -> Self {
+        ServerError(Box::new(err))
+    }
+}
+
 impl<E> From<sea_orm::TransactionError<E>> for ServerError
 where
     E: Into<ServerError>,

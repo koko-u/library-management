@@ -1,3 +1,4 @@
+use crate::features::categories;
 use crate::state;
 
 pub fn public_routes() -> axum::Router<state::AppState> {
@@ -10,5 +11,8 @@ pub async fn health_check() -> &'static str {
 }
 
 pub fn protected_routes() -> axum::Router<state::AppState> {
-    axum::Router::new()
+    axum::Router::new().nest(
+        "/api",
+        axum::Router::new().nest("/categories", categories::router()),
+    )
 }

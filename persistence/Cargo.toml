@@ -39,6 +39,7 @@ derive_more = { workspace = true, default-features = true, features = [
     "try_from",
     "is_variant",
 ] }
+itertools = { workspace = true, default-features = true }
 
 [dependencies.shared]
 workspace = true

@@ -2,4 +2,5 @@
 
 pub mod prelude;
 
+pub mod categories;
 pub mod users;

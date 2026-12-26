@@ -25,23 +25,23 @@ async fn main() -> eyre::Result<()> {
 
     // routing
     let public_routes = api::public_routes();
-    let protected_routes = api::protected_routes();
-    let protected_routes = if protected_routes.has_routes() {
-        protected_routes
-            .route_layer(middleware::from_fn_with_state(
-                state.clone(),
-                middlewares::resolve_current_user,
-            ))
-            .route_layer(auth_layer)
-    } else {
-        protected_routes
-    };
-    // let protected_routes = api::protected_routes()
-    //     .route_layer(middleware::from_fn_with_state(
-    //         state.clone(),
-    //         middlewares::resolve_current_user,
-    //     ))
-    //     .route_layer(auth_layer);
+    // let protected_routes = api::protected_routes();
+    // let protected_routes = if protected_routes.has_routes() {
+    //     protected_routes
+    //         .route_layer(middleware::from_fn_with_state(
+    //             state.clone(),
+    //             middlewares::resolve_current_user,
+    //         ))
+    //         .route_layer(auth_layer)
+    // } else {
+    //     protected_routes
+    // };
+    let protected_routes = api::protected_routes()
+        .route_layer(middleware::from_fn_with_state(
+            state.clone(),
+            middlewares::resolve_current_user,
+        ))
+        .route_layer(auth_layer);
 
     let app = axum::Router::new()
         .merge(public_routes)
