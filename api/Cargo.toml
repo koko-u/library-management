@@ -130,3 +130,7 @@ features = ["api"]
 [dependencies.shared]
 workspace = true
 features = ["api"]
+
+[dev-dependencies]
+reqwest = { version = "0.13.5", features = ["json", "query", "form", "multipart"] }
+asserting = { version = "0.18.0", features = ["rust-decimal", "time"] }

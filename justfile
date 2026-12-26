@@ -15,7 +15,7 @@ build: build_web build_api
 run_web:
     @dx serve --platform web --package web --port 4200
 run_api:
-    @cargo watch --clear --quiet --exec "run --package api --bin server --features api-doc"
+    @cargo watch --clear --quiet --ignore "api/tests/**" --exec "run --package api --bin server --features api-doc"
 
 # run project
 [parallel]
