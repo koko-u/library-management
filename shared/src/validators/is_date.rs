@@ -1,5 +1,5 @@
 pub const DATE_FORMAT: time::format_description::StaticFormatDescription =
-    time::macros::format_description!("[year]-[month]-[day]");
+    time::macros::format_description!("[year]-[month padding:none]-[day padding:none]");
 
 pub fn is_date(value: &str, _: &()) -> garde::Result {
     let parsed = time::Date::parse(value, &DATE_FORMAT);
