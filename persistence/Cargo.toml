@@ -6,12 +6,21 @@ authors.workspace = true
 license.workspace = true
 
 [features]
-api = [
-    "uuid/fast-rng",
-    "uuid/v7",
-]
+api = ["uuid/fast-rng", "uuid/v7"]
 
 [dependencies]
+derive_more = { workspace = true, default-features = true, features = [
+    "constructor",
+    "deref",
+    "deref_mut",
+    "display",
+    "error",
+    "from",
+    "from_str",
+    "try_from",
+    "is_variant",
+] }
+itertools = { workspace = true, default-features = true }
 sea-orm = { workspace = true, default-features = false, features = [
     "macros",
     "stream",
@@ -28,18 +37,9 @@ sea-orm = { workspace = true, default-features = false, features = [
     "sqlx-postgres",
 ] }
 uuid = { workspace = true, default-features = true, features = ["serde"] }
-derive_more = { workspace = true, default-features = true, features = [
-    "constructor",
-    "deref",
-    "deref_mut",
-    "display",
-    "error",
-    "from",
-    "from_str",
-    "try_from",
-    "is_variant",
-] }
-itertools = { workspace = true, default-features = true }
+time = { workspace = true }
+url = { workspace = true }
+field-delta = { workspace = true, default-features = true, features = ["sea_orm"] }
 
 [dependencies.shared]
 workspace = true

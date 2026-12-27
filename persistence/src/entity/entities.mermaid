@@ -1,4 +1,15 @@
 erDiagram
+    authors {
+        uuid id PK
+        varchar name
+        date birth_date
+        date death_date
+        text biography
+        varchar website_url
+        varchar image_key
+        timestamptz created_at
+        timestamptz updated_at
+    }
     categories {
         uuid id PK
         custom name UK

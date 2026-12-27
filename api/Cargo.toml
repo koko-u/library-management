@@ -5,7 +5,6 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 
-
 [features]
 default = []
 api-doc = ["dep:scalar_api_reference"]
@@ -41,6 +40,7 @@ garde = { workspace = true, default-features = true, features = [
 ] }
 garde-report-macro = { workspace = true }
 into_inner = { workspace = true }
+log = { workspace = true }
 pipe-trait = { workspace = true }
 rslug = { workspace = true }
 rust_decimal = { workspace = true, default-features = true, features = [
@@ -50,6 +50,19 @@ rust_decimal = { workspace = true, default-features = true, features = [
     "serde-with-float",
     "serde-with-str",
     "serde_json",
+] }
+sea-orm = { workspace = true, default-features = false, features = [
+    "macros",
+    "stream",
+    "with-time",
+    "with-json",
+    "with-rust_decimal",
+    "with-uuid",
+    "debug-print",
+    "postgres-array",
+    "postgres-vector",
+    "runtime-tokio-rustls",
+    "sqlx-postgres",
 ] }
 secrecy = { workspace = true, default-features = true, features = ["serde"] }
 serde = { workspace = true, default-features = true, features = ["derive"] }
@@ -83,22 +96,9 @@ uuid = { workspace = true, default-features = true, features = [
     "fast-rng",
     "v7",
 ] }
-sea-orm = { workspace = true, default-features = false, features = [
-    "macros",
-    "stream",
-    "with-time",
-    "with-json",
-    "with-rust_decimal",
-    "with-uuid",
-    "debug-print",
-    "postgres-array",
-    "postgres-vector",
-    "runtime-tokio-rustls",
-    "sqlx-postgres",
-] }
-log = { workspace = true }
 
 axum = { workspace = true, default-features = true, features = ["macros"] }
+field-delta = { workspace = true, default-features = true, features = ["serde", "utoipa"] }
 tokio = { workspace = true, default-features = true, features = ["full"] }
 tower-http = { workspace = true, default-features = true, features = ["full"] }
 
@@ -117,20 +117,20 @@ aws-sdk-s3 = { workspace = true, default-features = true, features = [] }
 
 axum-keycloak-auth = { workspace = true, default-features = true, features = [] }
 
+[dependencies.persistence]
+workspace = true
+features = ["api"]
+
 [dependencies.scalar_api_reference]
 workspace = true
 optional = true
 default-features = true
 features = ["axum"]
 
-[dependencies.persistence]
-workspace = true
-features = ["api"]
-
 [dependencies.shared]
 workspace = true
 features = ["api"]
 
 [dev-dependencies]
-reqwest = { version = "0.13.5", features = ["json", "query", "form", "multipart"] }
 asserting = { version = "0.18.0", features = ["rust-decimal", "time"] }
+reqwest = { version = "0.13.5", features = ["json", "query", "form", "multipart"] }

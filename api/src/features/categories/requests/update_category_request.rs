@@ -7,7 +7,7 @@ use crate::features::categories::models;
 
 #[derive(Debug, Clone, Eq, PartialEq, serde::Deserialize, garde::Validate, utoipa::ToSchema)]
 pub struct UpdateCategoryRequest {
-    #[garde(required, length(max = 255))]
+    #[garde(required, length(chars, max = 255))]
     #[schema(required, max_length = 255)]
     pub name: Option<String>,
 }

@@ -59,3 +59,8 @@ sea-orm:
         --experimental-preserve-user-modifications
     @cargo +nightly fmt --package persistence -- \
         --config format_generated_files=true
+
+# run e2e test
+[env("CARGO_BUILD_WARNINGS", "allow")]
+test-e2e:
+    @cargo nextest run --package api --test e2e --cargo-quiet

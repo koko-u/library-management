@@ -7,14 +7,10 @@ license.workspace = true
 
 [features]
 default = []
-api = [
-    "dep:utoipa",
-    "dep:axum",
-]
+api = ["dep:utoipa", "dep:axum"]
 
 [dependencies]
 better_default = { workspace = true }
-into_inner = { workspace = true }
 derive_more = { workspace = true, default-features = true, features = [
     "constructor",
     "deref_mut",
@@ -25,13 +21,17 @@ derive_more = { workspace = true, default-features = true, features = [
     "from",
     "try_from",
 ] }
-serde = { workspace = true, default-features = true, features = ["derive"] }
 garde = { workspace = true, default-features = false }
-tracing = { workspace = true, default-features = false }
-sea-orm = { workspace = true, default-features = false }
-uuid = { workspace = true, default-features = false }
-url = { workspace = true, default-features = false }
+into_inner = { workspace = true }
 itertools = { workspace = true, default-features = true }
+sea-orm = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = true, features = ["derive"] }
+tracing = { workspace = true, default-features = false }
+url = { workspace = true, default-features = false }
+uuid = { workspace = true, default-features = false }
+lazy-regex = { workspace = true, default-features = true, features = [] }
+time = { workspace = true, default-features = true, features = ["parsing", "macros"] }
+field-delta = { workspace = true, default-features = false }
 
 [dependencies.axum]
 workspace = true

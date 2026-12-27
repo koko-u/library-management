@@ -1,3 +1,4 @@
+use crate::features::authors::openapi::AuthorsApi;
 use crate::features::categories::openapi::CategoriesApi;
 use crate::routes::__path_health_check;
 
@@ -11,7 +12,8 @@ const MODIFIER: security_addon::SecurityAddon = security_addon::SecurityAddon;
         health_check
     ),
     nest(
-        (path = "/api/categories", api = CategoriesApi)
+        (path = "/api/categories", api = CategoriesApi),
+        (path = "/api/authors", api = AuthorsApi),
     ),
     modifiers(
        &MODIFIER
