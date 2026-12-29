@@ -12,5 +12,6 @@ aws-sdk-s3 = { workspace = true, default-features = true, features = [] }
 clap = { workspace = true, default-features = false, features = ["derive"] }
 url = { workspace = true }
 secrecy = { workspace = true }
+bytes = { workspace = true, default-features = true, features = [] }
 
 shared = { workspace = true, features = ["aws"] }

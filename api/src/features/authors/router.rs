@@ -1,3 +1,4 @@
+use axum::extract::DefaultBodyLimit;
 use axum::routing;
 
 use crate::features::authors::handlers;
@@ -18,4 +19,12 @@ pub fn router() -> axum::Router<state::AppState> {
                 .patch(handlers::patch_author)
                 .delete(handlers::delete_author),
         )
+        .nest(
+            "/{id}",
+            axum::Router::new()
+                .route("/cover", routing::put(handlers::update_author_cover))
+                .layer(DefaultBodyLimit::max(6 * 1024 * 1024)),
+        )
 }
+
+//

@@ -22,10 +22,18 @@ use crate::features::authors::models;
 pub async fn delete_author(
     extract::Path(author_id): extract::Path<models::AuthorId>,
     extract::State(db): extract::State<sea_orm::DatabaseConnection>,
+    extract::State(storage): extract::State<storage::AwsStorage>,
 ) -> Result<http::StatusCode, errors::ApiError> {
     let deleted = db
         .transaction_async::<_, _, errors::ServerError>(async move |tx| {
-            query::authors::delete_by_id(tx, author_id.into_inner()).await
+            let deleted = query::authors::delete_by_id(tx, author_id.into_inner()).await?;
+            if let Some(row) = &deleted
+                && let Some(ref image_key) = row.image_key
+            {
+                storage.delete_public_data(image_key.clone()).await?;
+            }
+
+            Ok(deleted)
         })
         .await
         .map_err(errors::ServerError::from)?;

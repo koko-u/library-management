@@ -12,3 +12,6 @@ pub use get_author_by_id::*;
 
 mod patch_author;
 pub use patch_author::*;
+
+mod update_author_cover;
+pub use update_author_cover::*;

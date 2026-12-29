@@ -11,6 +11,7 @@ api-doc = ["dep:scalar_api_reference"]
 
 [dependencies]
 better_default = { workspace = true }
+bytes = { workspace = true, default-features = true, features = ["serde"] }
 clap = { workspace = true, default-features = true, features = [
     "derive",
     "env",
@@ -98,6 +99,7 @@ uuid = { workspace = true, default-features = true, features = [
 ] }
 
 axum = { workspace = true, default-features = true, features = ["macros"] }
+axum_typed_multipart = { workspace = true, default-features = true, features = [] }
 field-delta = { workspace = true, default-features = true, features = ["serde", "utoipa"] }
 tokio = { workspace = true, default-features = true, features = ["full"] }
 tower-http = { workspace = true, default-features = true, features = ["full"] }

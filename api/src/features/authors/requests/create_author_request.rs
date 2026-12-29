@@ -41,20 +41,69 @@ impl CreateAuthorRequest {
                             report.append(path_death, error.clone());
                             Err(report)
                         } else {
-                            Ok(Some((birth_date, death_date)))
+                            Ok(DatePair::Pair {
+                                birth_date,
+                                death_date,
+                            })
                         }
                     }
-                    _ => Ok(None),
+                    (e1, e2) => {
+                        let mut report = garde::Report::new();
+                        if e1.is_err() {
+                            report.append(
+                                garde::Path::new("birth_date"),
+                                garde::Error::new(format!("date parse error: {:?}", self.birth_date)),
+                            );
+                        }
+                        if e2.is_err() {
+                            report.append(
+                                garde::Path::new("death_date"),
+                                garde::Error::new(format!("date parse error: {:?}", self.death_date)),
+                            )
+                        }
+
+                        Err(report)
+                    }
                 }
             }
-            _ => Ok(None),
+            (Some(birth_date), None) => {
+                let birth_date = time::Date::parse(birth_date, &validators::DATE_FORMAT);
+                match birth_date {
+                    Ok(birth_date) => Ok(DatePair::BirthDate(birth_date)),
+                    Err(_) => {
+                        let mut report = garde::Report::new();
+                        report.append(
+                            garde::Path::new("birth_date"),
+                            garde::Error::new(format!("date parse error: {:?}", self.birth_date)),
+                        );
+
+                        Err(report)
+                    }
+                }
+            }
+            (None, Some(death_date)) => {
+                let death_date = time::Date::parse(death_date, &validators::DATE_FORMAT);
+                match death_date {
+                    Ok(death_date) => Ok(DatePair::DeathDate(death_date)),
+                    Err(_) => {
+                        let mut report = garde::Report::new();
+                        report.append(
+                            garde::Path::new("death_date"),
+                            garde::Error::new(format!("date parse error: {:?}", self.birth_date)),
+                        );
+
+                        Err(report)
+                    }
+                }
+            }
+            (None, None) => Ok(DatePair::Empty),
         };
 
         match (garde_result, date_result) {
             (Ok(_), Ok(dates)) => {
                 let name = self.name.expect("name is required");
-                let birth_date = dates.map(|a| a.0);
-                let death_date = dates.map(|a| a.1);
+                let birth_date = dates.birth_date().cloned();
+                let death_date = dates.death_date().cloned();
                 let website_url = self.website_url.and_then(|url| url.parse::<url::Url>().ok());
                 Ok(commands::CreateAuthorCommand {
                     name,
@@ -69,6 +118,35 @@ impl CreateAuthorRequest {
                 let error = errors::ClientError::from(report);
                 Err(error.into())
             }
+        }
+    }
+}
+
+enum DatePair {
+    Pair {
+        birth_date: time::Date,
+        death_date: time::Date,
+    },
+    BirthDate(time::Date),
+    DeathDate(time::Date),
+    Empty,
+}
+
+impl DatePair {
+    pub fn birth_date(&self) -> Option<&time::Date> {
+        match self {
+            DatePair::Pair { birth_date, .. } => Some(birth_date),
+            DatePair::BirthDate(birth_date) => Some(birth_date),
+            DatePair::DeathDate(_) => None,
+            DatePair::Empty => None,
+        }
+    }
+    pub fn death_date(&self) -> Option<&time::Date> {
+        match self {
+            DatePair::Pair { death_date, .. } => Some(death_date),
+            DatePair::BirthDate(_) => None,
+            DatePair::DeathDate(death_date) => Some(death_date),
+            DatePair::Empty => None,
         }
     }
 }
