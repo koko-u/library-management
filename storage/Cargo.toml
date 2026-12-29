@@ -1,0 +1,16 @@
+[package]
+name = "storage"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+aws-config = { workspace = true, default-features = true, features = [] }
+aws-sdk-s3 = { workspace = true, default-features = true, features = [] }
+
+clap = { workspace = true, default-features = false, features = ["derive"] }
+url = { workspace = true }
+secrecy = { workspace = true }
+
+shared = { workspace = true, features = ["aws"] }

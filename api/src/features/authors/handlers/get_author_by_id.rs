@@ -22,11 +22,19 @@ use crate::features::authors::responses;
 pub async fn get_author_by_id(
     extract::Path(author_id): extract::Path<models::AuthorId>,
     extract::State(db): extract::State<sea_orm::DatabaseConnection>,
+    extract::State(storage): extract::State<storage::AwsStorage>,
 ) -> Result<axum::Json<responses::AuthorResponse>, errors::ApiError> {
     let row = query::authors::select_by_id(&db, author_id.into_inner()).await?;
     match row {
         Some(row) => {
-            let author: models::AuthorModel = row.into();
+            let image_url = match &row.image_key {
+                Some(image_key) => storage.get_public_url(image_key).await?,
+                None => None,
+            };
+
+            let mut author: models::AuthorModel = row.into();
+            author.image_url = image_url;
+
             let response = author.into();
             Ok(axum::Json(response))
         }

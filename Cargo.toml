@@ -1,5 +1,5 @@
 [workspace]
-members = ["api", "common", "persistence", "shared"]
+members = ["api", "common", "persistence", "shared", "storage"]
 resolver = "3"
 
 [workspace.package]
@@ -12,6 +12,7 @@ edition = "2024"
 common = { path = "./common", default-features = false }
 persistence = { path = "./persistence" }
 shared = { path = "./shared", default-features = false }
+storage = { path = "./storage" }
 
 better_default = { version = "1.0.5" }
 clap = { version = "4.6.10", default-features = false }

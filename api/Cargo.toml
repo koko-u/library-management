@@ -121,6 +121,9 @@ axum-keycloak-auth = { workspace = true, default-features = true, features = [] 
 workspace = true
 features = ["api"]
 
+[dependencies.storage]
+workspace = true
+
 [dependencies.scalar_api_reference]
 workspace = true
 optional = true

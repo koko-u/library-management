@@ -12,6 +12,17 @@ impl From<axum::http::header::InvalidHeaderValue> for ServerError {
     }
 }
 
+#[cfg(feature = "aws")]
+impl<E, R> From<aws_sdk_s3::error::SdkError<E, R>> for ServerError
+where
+    E: std::error::Error + Send + Sync + 'static,
+    R: std::fmt::Debug + Send + Sync + 'static,
+{
+    fn from(err: aws_sdk_s3::error::SdkError<E, R>) -> Self {
+        ServerError(Box::new(err))
+    }
+}
+
 impl<I> From<itertools::ExactlyOneError<I>> for ServerError
 where
     I: Iterator + Send + Sync + 'static,

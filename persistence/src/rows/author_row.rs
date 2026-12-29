@@ -8,6 +8,7 @@ pub struct AuthorRow {
     pub death_date: Option<time::Date>,
     pub biography: Option<String>,
     pub website_url: Option<url::Url>,
+    pub image_key: Option<String>,
 }
 
 impl From<authors::Model> for AuthorRow {
@@ -20,6 +21,7 @@ impl From<authors::Model> for AuthorRow {
             death_date: model.death_date,
             biography: model.biography,
             website_url,
+            image_key: model.image_key,
         }
     }
 }

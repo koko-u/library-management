@@ -8,6 +8,7 @@ license.workspace = true
 [features]
 default = []
 api = ["dep:utoipa", "dep:axum"]
+aws = ["dep:aws-sdk-s3"]
 
 [dependencies]
 better_default = { workspace = true }
@@ -40,5 +41,9 @@ default-features = false
 features = ["json"]
 
 [dependencies.utoipa]
+workspace = true
+optional = true
+
+[dependencies.aws-sdk-s3]
 workspace = true
 optional = true

@@ -103,6 +103,11 @@ async fn e2e_authors() -> Result<(), reqwest::Error> {
         .bearer_auth(token.clone())
         .send()
         .await?;
+    let res = client
+        .delete(format!("{authors_url}/{author_id}", author_id = author_b.id))
+        .bearer_auth(token.clone())
+        .send()
+        .await?;
     assert_that!(res.status()).is_equal_to(http::StatusCode::NO_CONTENT);
 
     Ok(())

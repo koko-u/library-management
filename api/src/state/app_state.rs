@@ -8,6 +8,7 @@ use crate::config;
 pub struct AppState {
     pub config: sync::Arc<config::AppConfig>,
     pub db: sea_orm::DatabaseConnection,
+    pub storage: storage::AwsStorage,
 }
 
 impl AppState {
@@ -26,7 +27,9 @@ impl AppState {
             });
         let db = sea_orm::Database::connect(connect_option).await?;
 
-        Ok(Self { config, db })
+        let storage = storage::AwsStorage::new(config.s3()).await;
+
+        Ok(Self { config, db, storage })
     }
 }
 

@@ -1,8 +1,8 @@
 #[derive(Debug, Clone, clap::Args)]
 pub struct S3Config {
-    #[arg(long, env = "AWS_ACCESS_KEY_ID", default_value = "fsadmin")]
+    #[arg(long, env = "AWS_ACCESS_KEY_ID")]
     aws_access_key_id: String,
-    #[arg(long, env = "AWS_SECRET_ACCESS_KEY", default_value = "secret")]
+    #[arg(long, env = "AWS_SECRET_ACCESS_KEY")]
     aws_secret_access_key: secrecy::SecretString,
     #[arg(long, env = "AWS_REGION", default_value = "us-east-1")]
     aws_region: String,

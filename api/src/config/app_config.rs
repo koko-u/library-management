@@ -19,7 +19,7 @@ pub struct AppConfig {
     db_config: db::DbConfig,
 
     #[command(flatten)]
-    s3_config: s3::S3Config,
+    s3_config: storage::S3Config,
 
     #[command(flatten)]
     id_provider_config: id_provider::IdProviderConfig,
@@ -53,7 +53,7 @@ impl AppConfig {
         &self.db_config
     }
 
-    pub fn s3(&self) -> &s3::S3Config {
+    pub fn s3(&self) -> &storage::S3Config {
         &self.s3_config
     }
 
@@ -64,4 +64,3 @@ impl AppConfig {
 
 pub mod db;
 pub mod id_provider;
-pub mod s3;
