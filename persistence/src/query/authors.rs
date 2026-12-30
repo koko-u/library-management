@@ -4,6 +4,7 @@ use sea_orm::EntityTrait as _;
 use sea_orm::IntoActiveValue as _;
 use sea_orm::QueryFilter as _;
 use sea_orm::QueryOrder;
+use sea_orm::sea_query::Expr;
 use shared::errors;
 
 use crate::entity::authors;
@@ -74,6 +75,21 @@ pub async fn update_by_id(
 
     let rows = Authors::update_many()
         .set(model)
+        .filter(authors::Column::Id.eq(author_id))
+        .exec_with_returning(db)
+        .await?;
+    let row = rows.into_iter().at_most_one()?;
+
+    Ok(row.map(|row| row.into()))
+}
+
+pub async fn update_image_key(
+    db: &impl sea_orm::ConnectionTrait,
+    author_id: uuid::Uuid,
+    image_key: impl Into<String>,
+) -> Result<Option<rows::AuthorRow>, errors::ServerError> {
+    let rows = Authors::update_many()
+        .col_expr(authors::Column::ImageKey, Expr::value(image_key.into()))
         .filter(authors::Column::Id.eq(author_id))
         .exec_with_returning(db)
         .await?;

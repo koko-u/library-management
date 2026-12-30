@@ -1,3 +1,5 @@
+use std::path;
+
 use axum::extract;
 use axum_typed_multipart;
 use persistence::query;
@@ -33,29 +35,56 @@ pub async fn update_author_cover(
         requests::UpdateAuthorCoverRequest,
     >,
 ) -> Result<axum::Json<responses::AuthorResponse>, errors::ApiError> {
-    // tracing::debug!(name = ?request.file.metadata.name);
-    // tracing::debug!(file_name = ?request.file.metadata.file_name);
-    // tracing::debug!(content_type = ?);
-
-    let row = query::authors::select_by_id(&db, author_id.into_inner()).await?;
-    let Some(author) = row else {
-        let error = errors::ClientError::not_found(format!("Author with id={author_id} not found"));
-        return Err(error.into());
-    };
-
-    let key = format!("authors/{}", rslug::slugify!(&author.name));
+    let mut ext = "bin".to_string();
+    if let Some(file_name) = request.file.metadata.file_name {
+        let path = path::Path::new(&file_name);
+        if let Some(ext1) = path.extension()
+            && let Some(ext2) = ext1.to_str()
+        {
+            ext = ext2.to_string();
+        }
+    }
     let content_type = request
         .file
         .metadata
         .content_type
         .unwrap_or("application/octet-stream".to_string());
-    storage
-        .put_public_data(key.clone(), content_type, request.file.contents)
-        .await?;
 
-    let image_url = storage.get_public_url(key.clone()).await?;
+    let author = db
+        .transaction_async::<_, _, errors::ServerError>(async move |tx| {
+            let row = query::authors::select_by_id(tx, author_id.into_inner()).await?;
+            let author = match row {
+                Some(row) => {
+                    let key = format!("authors/{}.{}", rslug::slugify!(&row.name), ext);
+                    storage
+                        .put_public_data(key.clone(), content_type, request.file.contents)
+                        .await?;
 
-    let mut model: models::AuthorModel = author.into();
-    model.image_url = image_url;
-    Ok(axum::Json(model.into()))
+                    let updated = query::authors::update_image_key(tx, row.id, key.clone()).await?;
+
+                    match updated {
+                        Some(updated) => {
+                            let image_url = storage.get_public_url(key.clone()).await?;
+                            let mut author: models::AuthorModel = updated.into();
+                            author.image_url = image_url;
+
+                            Some(author)
+                        }
+                        None => None,
+                    }
+                }
+                None => None,
+            };
+            Ok(author)
+        })
+        .await
+        .map_err(errors::ServerError::from)?;
+
+    match author {
+        Some(author) => Ok(axum::Json(author.into())),
+        None => {
+            let error = errors::ClientError::not_found(format!("Author with id={author_id} not found"));
+            Err(error.into())
+        }
+    }
 }
