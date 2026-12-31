@@ -15,6 +15,7 @@ shared = { path = "./shared", default-features = false }
 storage = { path = "./storage" }
 
 better_default = { version = "1.0.5" }
+bytes = { version = "1.12.2", default-features = false }
 clap = { version = "4.6.10", default-features = false }
 color-eyre = { version = "0.6.5" }
 derive_more = { version = "2.1.1", default-features = false }
@@ -23,6 +24,7 @@ futures-util = { version = "0.3.34", default-features = false }
 garde-report-macro = { git = "https://github.com/koko-u/garde-report-macro.git", tag = "v0.23.0" }
 into_inner = { version = "0.1.2" }
 itertools = { version = "0.16.0" }
+lazy-regex = { version = "3.6.2", default-features = false }
 log = { version = "0.4.35", default-features = false }
 pipe-trait = { version = "0.4.0" }
 rslug = { version = "0.3.0" }
@@ -31,25 +33,19 @@ sea-orm = { version = "2.0.4", default-features = false }
 secrecy = { version = "0.10.3", default-features = false }
 serde = { version = "1.0.230", default-features = false }
 serde_json = { version = "1.0.157", default-features = false }
+struct-mapper = { version = "0.2.0" }
 strum = { version = "0.28.0", default-features = false }
 time = { version = "0.3.55", default-features = false }
 tracing = { version = "0.1.45", default-features = false }
 tracing-subscriber = { version = "0.3.24", default-features = false }
 url = { version = "2.5.9", default-features = false }
 uuid = { version = "1.29.3", default-features = false }
-lazy-regex = { version = "3.6.2", default-features = false }
-bytes = { version = "1.12.2", default-features = false }
 
 # backend
 axum = { version = "0.8.9", default-features = false }
 axum-extra = { version = "0.12.7", default-features = false }
 axum_typed_multipart = { version = "0.18.0", default-features = false }
-field-delta = {
-    package = "field-delta-utoipa6",
-    git = "https://github.com/koko-u/field-delta-utoipa6.git",
-    default-features = false,
-    rev = "82fa4a5a60792acd5507c3f46f75fd993b57f829"
-}
+field-delta = { package = "field-delta-utoipa6", git = "https://github.com/koko-u/field-delta-utoipa6.git", default-features = false, rev = "82fa4a5a60792acd5507c3f46f75fd993b57f829" }
 garde = { version = "0.23.0", default-features = false }
 hyper = { version = "1.13.1", features = ["full"] }
 tokio = { version = "1.55.0", features = ["full"] }

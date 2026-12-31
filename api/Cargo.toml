@@ -71,6 +71,7 @@ serde_json = { workspace = true, default-features = true, features = [
     "preserve_order",
     "arbitrary_precision",
 ] }
+struct-mapper = { workspace = true }
 time = { workspace = true, default-features = true, features = [
     "formatting",
     "local-offset",
@@ -123,9 +124,6 @@ axum-keycloak-auth = { workspace = true, default-features = true, features = [] 
 workspace = true
 features = ["api"]
 
-[dependencies.storage]
-workspace = true
-
 [dependencies.scalar_api_reference]
 workspace = true
 optional = true
@@ -135,6 +133,9 @@ features = ["axum"]
 [dependencies.shared]
 workspace = true
 features = ["api"]
+
+[dependencies.storage]
+workspace = true
 
 [dev-dependencies]
 asserting = { version = "0.18.0", features = ["rust-decimal", "time"] }

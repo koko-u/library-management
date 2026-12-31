@@ -2,17 +2,10 @@ use persistence::rows;
 
 use crate::features::categories::models;
 
-#[derive(Debug, Clone, Eq, PartialEq)]
+#[derive(Debug, Clone, Eq, PartialEq, struct_mapper::MapFrom)]
+#[map_from(rows::CategoryRow)]
 pub struct CategoryModel {
+    #[map(into)]
     pub id: models::CategoryId,
     pub name: String,
-}
-
-impl From<rows::CategoryRow> for CategoryModel {
-    fn from(row: rows::CategoryRow) -> Self {
-        Self {
-            id: row.id.into(),
-            name: row.name,
-        }
-    }
 }

@@ -1,16 +1,9 @@
-#[derive(Debug, Clone, Eq, PartialEq)]
+use crate::entity::users;
+
+#[derive(Debug, Clone, Eq, PartialEq, struct_mapper::MapFrom)]
+#[map_from(users::Model)]
 pub struct UserRow {
     pub id: uuid::Uuid,
     pub display_name: Option<String>,
     pub is_active: bool,
-}
-
-impl From<crate::entity::users::Model> for UserRow {
-    fn from(model: crate::entity::users::Model) -> Self {
-        Self {
-            id: model.id,
-            display_name: model.display_name,
-            is_active: model.is_active,
-        }
-    }
 }

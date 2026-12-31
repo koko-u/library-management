@@ -1,27 +1,18 @@
 use crate::entity::authors;
 
-#[derive(Debug, Clone, Eq, PartialEq)]
+#[derive(Debug, Clone, Eq, PartialEq, struct_mapper::MapFrom)]
+#[map_from(authors::Model)]
 pub struct AuthorRow {
     pub id: uuid::Uuid,
     pub name: String,
     pub birth_date: Option<time::Date>,
     pub death_date: Option<time::Date>,
     pub biography: Option<String>,
+    #[map(with = "into_url")]
     pub website_url: Option<url::Url>,
     pub image_key: Option<String>,
 }
 
-impl From<authors::Model> for AuthorRow {
-    fn from(model: authors::Model) -> Self {
-        let website_url = model.website_url.and_then(|url| url::Url::parse(&url).ok());
-        Self {
-            id: model.id,
-            name: model.name,
-            birth_date: model.birth_date,
-            death_date: model.death_date,
-            biography: model.biography,
-            website_url,
-            image_key: model.image_key,
-        }
-    }
+fn into_url(website_url: Option<String>) -> Option<url::Url> {
+    website_url.and_then(|url| url::Url::parse(&url).ok())
 }

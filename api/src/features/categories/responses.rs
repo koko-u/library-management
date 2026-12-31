@@ -1,16 +1,8 @@
 use crate::features::categories::models;
 
-#[derive(Debug, Clone, Eq, PartialEq, serde::Serialize, utoipa::ToSchema)]
+#[derive(Debug, Clone, Eq, PartialEq, serde::Serialize, utoipa::ToSchema, struct_mapper::MapFrom)]
+#[map_from(models::CategoryModel)]
 pub struct CategoryResponse {
-    pub id: uuid::Uuid,
+    pub id: models::CategoryId,
     pub name: String,
-}
-
-impl From<models::CategoryModel> for CategoryResponse {
-    fn from(model: models::CategoryModel) -> Self {
-        Self {
-            id: model.id.into_inner(),
-            name: model.name,
-        }
-    }
 }

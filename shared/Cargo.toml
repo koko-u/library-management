@@ -22,17 +22,21 @@ derive_more = { workspace = true, default-features = true, features = [
     "from",
     "try_from",
 ] }
+field-delta = { workspace = true, default-features = false }
 garde = { workspace = true, default-features = false }
 into_inner = { workspace = true }
 itertools = { workspace = true, default-features = true }
+lazy-regex = { workspace = true, default-features = true, features = [] }
 sea-orm = { workspace = true, default-features = false }
 serde = { workspace = true, default-features = true, features = ["derive"] }
+time = { workspace = true, default-features = true, features = ["parsing", "macros"] }
 tracing = { workspace = true, default-features = false }
 url = { workspace = true, default-features = false }
 uuid = { workspace = true, default-features = false }
-lazy-regex = { workspace = true, default-features = true, features = [] }
-time = { workspace = true, default-features = true, features = ["parsing", "macros"] }
-field-delta = { workspace = true, default-features = false }
+
+[dependencies.aws-sdk-s3]
+workspace = true
+optional = true
 
 [dependencies.axum]
 workspace = true
@@ -41,9 +45,5 @@ default-features = false
 features = ["json"]
 
 [dependencies.utoipa]
-workspace = true
-optional = true
-
-[dependencies.aws-sdk-s3]
 workspace = true
 optional = true

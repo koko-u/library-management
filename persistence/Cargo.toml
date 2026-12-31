@@ -20,6 +20,7 @@ derive_more = { workspace = true, default-features = true, features = [
     "try_from",
     "is_variant",
 ] }
+field-delta = { workspace = true, default-features = true, features = ["sea_orm"] }
 itertools = { workspace = true, default-features = true }
 sea-orm = { workspace = true, default-features = false, features = [
     "macros",
@@ -36,10 +37,10 @@ sea-orm = { workspace = true, default-features = false, features = [
     "serde",
     "sqlx-postgres",
 ] }
-uuid = { workspace = true, default-features = true, features = ["serde"] }
+struct-mapper = { workspace = true }
 time = { workspace = true }
 url = { workspace = true }
-field-delta = { workspace = true, default-features = true, features = ["sea_orm"] }
+uuid = { workspace = true, default-features = true, features = ["serde"] }
 
 [dependencies.shared]
 workspace = true
